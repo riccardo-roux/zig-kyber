@@ -24,6 +24,10 @@ pub fn decap(sk: *const [SECRET_KEY_LEN]u8, ciphertext: *const [CIPHERTEXT_LEN]u
     if (res != 0) return error.KyberDecapError;
 }
 
+pub export fn memcpy(dest: [*]u8, src: [*]const u8, len: usize) void {
+    @memcpy(dest[0..len], src[0..len]);
+}
+
 test {
     var pk: [PUBKEY_LEN]u8 = undefined;
     var sk: [SECRET_KEY_LEN]u8 = undefined;

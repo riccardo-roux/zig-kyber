@@ -7,7 +7,7 @@ pub fn build(b: *std.Build) void {
     const files: []const []const u8 = if (target.result.cpu.arch.isWasm()) &.{
         "kem.c", "indcpa.c", "polyvec.c", "poly.c", "ntt.c", "cbd.c", "reduce.c", "verify.c", "fips202.c", "symmetric-shake.c",
     } else &.{
-        "kem.c", "indcpa.c", "polyvec.c", "poly.c", "ntt.c", "cbd.c", "reduce.c", "verify.c", "fips202.c","symmetric-shake.c", "randombytes.c",
+        "kem.c", "indcpa.c", "polyvec.c", "poly.c", "ntt.c", "cbd.c", "reduce.c", "verify.c", "fips202.c", "symmetric-shake.c", "randombytes.c",
     };
 
     const mod = b.addModule("zig_kyber", .{
@@ -24,6 +24,7 @@ pub fn build(b: *std.Build) void {
     mod.addCMacro("KYBER_K", "4");
 
     mod.addIncludePath(kyber.path("ref"));
+    mod.addIncludePath(b.path("include/"));
 
     const mod_tests = b.addTest(.{
         .root_module = mod,
