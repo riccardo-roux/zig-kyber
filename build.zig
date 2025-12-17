@@ -19,13 +19,12 @@ pub fn build(b: *std.Build) void {
 
     const kyber = b.dependency("kyber", .{});
 
-    mod.addIncludePath(b.path("include/"));
-
     mod.addCSourceFiles(.{ .root = kyber.path("ref"), .files = files });
 
     mod.addCMacro("KYBER_K", "4");
 
     mod.addIncludePath(kyber.path("ref"));
+    mod.addIncludePath(b.path("include/"));
 
     const mod_tests = b.addTest(.{
         .root_module = mod,
