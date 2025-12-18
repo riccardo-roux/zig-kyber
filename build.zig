@@ -1,6 +1,11 @@
 const std = @import("std");
 
-const STRING_H_CONTENT = @embedFile("include/string.h");
+const STRING_H_CONTENT =
+    \\#ifndef MY_STRING_H
+    \\#define MY_STRING_H
+    \\void memcpy(void* dest, const void* src, size_t n);
+    \\
+;
 
 pub fn build(b: *std.Build) void {
     const target = b.standardTargetOptions(.{});
