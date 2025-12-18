@@ -24,7 +24,7 @@ pub fn build(b: *std.Build) void {
     mod.addCMacro("KYBER_K", "4");
 
     mod.addIncludePath(kyber.path("ref"));
-    mod.addIncludePath(b.path("include/"));
+    mod.addIncludePath(b.path("include"));
 
     const mod_tests = b.addTest(.{
         .root_module = mod,
