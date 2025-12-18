@@ -5,6 +5,8 @@ const STRING_H_CONTENT =
     \\#define MY_STRING_H
     \\void memcpy(void* dest, const void* src, size_t n);
     \\
+    \\#endif
+    \\
 ;
 
 pub fn build(b: *std.Build) !void {
