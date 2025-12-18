@@ -1,5 +1,7 @@
 const std = @import("std");
 
+const STRING_H_CONTENT = @embedFile("include/string.h");
+
 pub fn build(b: *std.Build) void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
@@ -18,8 +20,9 @@ pub fn build(b: *std.Build) void {
 
     const kyber = b.dependency("kyber", .{});
 
+    _ = kyber.builder.addWriteFile("ref/string.h", STRING_H_CONTENT);
+
     mod.addIncludePath(kyber.path("ref"));
-    mod.addSystemIncludePath(b.path("include"));
 
     mod.addCSourceFiles(.{ .root = kyber.path("ref"), .files = files });
 
