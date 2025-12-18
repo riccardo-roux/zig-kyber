@@ -14,17 +14,16 @@ pub fn build(b: *std.Build) void {
         .root_source_file = b.path("src/root.zig"),
         .target = target,
         .optimize = optimize,
-        .link_libc = true,
     });
 
     const kyber = b.dependency("kyber", .{});
 
+    mod.addIncludePath(kyber.path("ref"));
+    mod.addIncludePath(b.path("include"));
+
     mod.addCSourceFiles(.{ .root = kyber.path("ref"), .files = files });
 
     mod.addCMacro("KYBER_K", "4");
-
-    mod.addIncludePath(kyber.path("ref"));
-    mod.addIncludePath(b.path("include"));
 
     const mod_tests = b.addTest(.{
         .root_module = mod,
