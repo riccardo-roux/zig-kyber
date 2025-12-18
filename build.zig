@@ -19,9 +19,7 @@ pub fn build(b: *std.Build) void {
     const kyber = b.dependency("kyber", .{});
 
     mod.addIncludePath(kyber.path("ref"));
-    mod.addIncludePath(b.path("include"));
-
-    mod.addCSourceFile(.{ .file = b.path("src/string_include.c") });
+    mod.addSystemIncludePath(b.path("include"));
 
     mod.addCSourceFiles(.{ .root = kyber.path("ref"), .files = files });
 
