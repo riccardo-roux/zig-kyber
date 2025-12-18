@@ -7,11 +7,13 @@ const STRING_H_CONTENT =
     \\
 ;
 
-pub fn build(b: *std.Build) void {
+pub fn build(b: *std.Build) !void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
 
-    const files: []const []const u8 = if (target.result.cpu.arch.isWasm()) &.{
+    const isWasm = target.result.cpu.arch.isWasm();
+
+    const files: []const []const u8 = if (isWasm) &.{
         "kem.c", "indcpa.c", "polyvec.c", "poly.c", "ntt.c", "cbd.c", "reduce.c", "verify.c", "fips202.c", "symmetric-shake.c",
     } else &.{
         "kem.c", "indcpa.c", "polyvec.c", "poly.c", "ntt.c", "cbd.c", "reduce.c", "verify.c", "fips202.c", "symmetric-shake.c", "randombytes.c",
@@ -24,8 +26,10 @@ pub fn build(b: *std.Build) void {
     });
 
     const kyber = b.dependency("kyber", .{});
+    const stringh_path = kyber.path("ref/string.h").getPath3(b, null);
 
-    _ = kyber.builder.addWriteFile("ref/string.h", STRING_H_CONTENT);
+    const stringh_file = try std.fs.createFileAbsolute(try stringh_path.toString(b.allocator), .{});
+    try stringh_file.writeAll(STRING_H_CONTENT);
 
     mod.addIncludePath(kyber.path("ref"));
 
