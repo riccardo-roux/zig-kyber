@@ -13,18 +13,13 @@ pub fn build(b: *std.Build) !void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
 
-    const isWasm = target.result.cpu.arch.isWasm();
-
-    const files: []const []const u8 = if (isWasm) &.{
-        "kem.c", "indcpa.c", "polyvec.c", "poly.c", "ntt.c", "cbd.c", "reduce.c", "verify.c", "fips202.c", "symmetric-shake.c",
-    } else &.{
-        "kem.c", "indcpa.c", "polyvec.c", "poly.c", "ntt.c", "cbd.c", "reduce.c", "verify.c", "fips202.c", "symmetric-shake.c", "randombytes.c",
-    };
+    const files: []const []const u8 = &.{ "kem.c", "indcpa.c", "polyvec.c", "poly.c", "ntt.c", "cbd.c", "reduce.c", "verify.c", "fips202.c", "symmetric-shake.c" };
 
     const mod = b.addModule("zig_kyber", .{
         .root_source_file = b.path("src/root.zig"),
         .target = target,
         .optimize = optimize,
+        .link_libc = false,
     });
 
     const kyber = b.dependency("kyber", .{});
