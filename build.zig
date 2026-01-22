@@ -10,6 +10,10 @@ pub fn build(b: *std.Build) !void {
         .optimize = optimize,
     });
 
+    mod.addLibraryPath(b.path("lib"));
+
+    mod.linkSystemLibrary("pqcrystals_kyber1024_ref", .{ .needed = true });
+
     const mod_tests = b.addTest(.{
         .root_module = mod,
     });
