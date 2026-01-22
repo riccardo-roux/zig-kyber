@@ -31,12 +31,7 @@
     // `zig build --fetch` can be used to fetch all dependencies of a package, recursively.
     // Once all dependencies are fetched, `zig build` no longer requires
     // internet connectivity.
-    .dependencies = .{
-        .kyber = .{
-            .url = "git+https://github.com/pq-crystals/kyber#4768bd37c02f9c40a46cb49d4d1f4d5e612bb882",
-            .hash = "N-V-__8AAJrfBAB2_ugzFCJqYxfHe6T-p7A1iJ3-08fWjOrM",
-        },
-    },
+    .dependencies = .{},
     .paths = .{
         "build.zig",
         "build.zig.zon",
